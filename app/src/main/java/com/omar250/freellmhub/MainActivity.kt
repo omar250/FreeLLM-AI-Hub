@@ -330,3 +330,14 @@ private object KeyVault {
         }
     }
 }
+
+
+internal fun resolveChatCompletionsUrl(endpoint: String): String {
+    val base = endpoint.trim().trimEnd('/')
+    require(base.isNotBlank()) { "API endpoint is required" }
+    return when {
+        base.endsWith("/chat/completions") -> base
+        base.endsWith("/v1") -> "$base/chat/completions"
+        else -> "$base/v1/chat/completions"
+    }
+}
