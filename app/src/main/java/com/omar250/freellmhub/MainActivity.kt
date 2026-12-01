@@ -44,8 +44,8 @@ private fun FreeLlmHubApp() {
     val context = androidx.compose.ui.platform.LocalContext.current
     val prefs = remember { context.getSharedPreferences("hub_settings", 0) }
     var page by remember { mutableStateOf("home") }
-    var endpoint by remember { mutableStateOf(prefs.getString("endpoint", "https://api.openai.com") ?: "") }
-    var model by remember { mutableStateOf(prefs.getString("model", "") ?: "") }
+    var endpoint by remember { mutableStateOf(prefs.getString("endpoint", "http://127.0.0.1:3001/v1") ?: "") }
+    var model by remember { mutableStateOf(prefs.getString("model", "auto") ?: "") }
     var apiKey by remember { mutableStateOf(KeyVault.read(prefs)) }
     var memory by remember { mutableStateOf(prefs.getString("memory", "") ?: "") }
 
