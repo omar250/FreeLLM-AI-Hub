@@ -38,6 +38,7 @@ class MainActivity : ComponentActivity() {
 
 private data class ChatLine(val role: String, val text: String)
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun FreeLlmHubApp() {
     val context = androidx.compose.ui.platform.LocalContext.current
