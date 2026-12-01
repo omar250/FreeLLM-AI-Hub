@@ -127,6 +127,7 @@ private fun FreeLlmHubApp() {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun HomeScreen(onOpen: (String) -> Unit) {
     Text("منصة ذكاء اصطناعي موحدة", style = MaterialTheme.typography.headlineSmall)
