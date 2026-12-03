@@ -1,0 +1,48 @@
+name: Package Claude Mobile Skills
+
+on:
+  push:
+    paths:
+      - "claude-mobile-skills/**"
+      - ".github/workflows/package-claude-mobile-skills.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        skill:
+          - hyperframes-video
+          - video-shotcraft
+          - gsap-animation
+          - blender-mcp
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate skill file
+        shell: bash
+        run: |
+          test -f "claude-mobile-skills/${{ matrix.skill }}/SKILL.md"
+          grep -q '^name: ${{ matrix.skill }}$' "claude-mobile-skills/${{ matrix.skill }}/SKILL.md"
+          grep -q '^description:' "claude-mobile-skills/${{ matrix.skill }}/SKILL.md"
+
+      - name: Package ZIP
+        shell: bash
+        run: |
+          mkdir -p dist
+          cd claude-mobile-skills
+          zip -r "../dist/${{ matrix.skill }}.zip" "${{ matrix.skill }}"
+
+      - name: Upload skill ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.skill }}-claude-skill
+          path: dist/${{ matrix.skill }}.zip
+          if-no-files-found: error
+          retention-days: 90
