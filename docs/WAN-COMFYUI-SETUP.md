@@ -33,6 +33,8 @@ Do not put secrets in Vite variables (anything prefixed with `VITE_` is exposed 
 
 ## Important deployment notes
 
+- **Deploy this version to Vercel for AI generation.** GitHub Pages only serves static files and cannot run the new `/api/*` serverless endpoints. The visual studio may still load on GitHub Pages, but the AI generation button requires the Vercel deployment with the environment variables above.
+
 - The ComfyUI server must be reachable from Vercel over HTTPS. A ComfyUI process running only on a phone or a private Kaggle notebook URL will not automatically be reachable by Vercel.
 - Do not expose an unauthenticated ComfyUI port to the public internet. Put it behind HTTPS and network access controls.
 - Vercel serverless functions have execution and response-size limits. The API is asynchronous for generation, but the final video proxy still needs to fit your deployment's response limits. For longer/larger videos, use authenticated object storage and return a signed download URL instead.
