@@ -60,7 +60,7 @@ function horse(c,x,y,s,t){
 }
 
 function drawScene(c,w,h,scene,index,total,t,style,prompt){
- const text=(prompt+' '+style).toLowerCase();
+ const text=(prompt+' '+(scene.desc||'')+' '+(scene.visual||'')+' '+style).toLowerCase();
  const night=/ليل|ليلية|فضاء|نجوم|night|space/.test(text);
  const forest=/غابة|حديقة|أشجار|عشب|forest|garden/.test(text);
  const beach=/بحر|شاطئ|موج|beach|sea/.test(text);
