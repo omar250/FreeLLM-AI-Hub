@@ -12,6 +12,7 @@ Arabic-first web workspace for planning video storyboards, motion graphics, and 
 - GSAP-powered interface entrance animation.
 - Prompt-aware 2D animation scenes with character actions, moving props, environment variants, and an Animation Director skill.
 - Documented realistic 3D production workflow for rigged characters, motion retargeting, Blender scenes, GPU rendering, and quality checks.
+- Added Wan2.2 as a researched photorealistic video-generation target, with explicit GPU and deployment requirements.
 
 ## Integration boundaries
 The browser renderer can now create silent WebM videos from the generated storyboard. It does not yet create MP4 files, use cloud GPU rendering, or control Blender.
