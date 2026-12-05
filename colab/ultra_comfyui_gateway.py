@@ -67,6 +67,11 @@ class Handler(BaseHTTPRequestHandler):
             self.send_response(status)
             self.send_header("Content-Type", content_type)
             self.send_header("Cache-Control", "no-store")
+            self.send_header("Connection", "close")
+            self.close_connection = True
+            content_length = upstream.headers.get("Content-Length")
+            if content_length:
+                self.send_header("Content-Length", content_length)
             self.end_headers()
             while True:
                 chunk = upstream.read(1024 * 1024)
