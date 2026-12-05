@@ -23,6 +23,13 @@ The browser renderer can now create silent WebM videos from the generated storyb
 
 Projects currently persist in the current browser only. WebM rendering happens in the browser/device; cloud accounts, cross-device database sync, media storage, and remote render workers are planned follow-up work.
 
+## Google Colab video worker (experimental)
+
+A starter notebook is available to run ComfyUI behind an authenticated temporary tunnel from Google Colab. GPU availability is not guaranteed, sessions are temporary, and Wan 2.2 model files plus a compatible ComfyUI API workflow must be installed separately.
+
+- [Open ULTRA AI STUDIO in Google Colab](https://colab.research.google.com/github/omar250/FreeLLM-AI-Hub/blob/main/colab/ULTRA_AI_STUDIO_Colab.ipynb)
+- [Colab setup and Vercel environment instructions](docs/google-colab-setup.md)
+
 ## Run locally
 ```bash
 npm install
