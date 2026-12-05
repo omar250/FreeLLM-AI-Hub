@@ -21,7 +21,7 @@ export default async function handler(req, res) {
   if (!base || !/^[a-zA-Z0-9-]{8,100}$/.test(id)) return json(res, 400, { error: "معرّف المهمة غير صالح." });
 
   try {
-    const response = await fetch(new URL("/history/" + encodeURIComponent(id), base), { signal: AbortSignal.timeout(15000) });
+    const response = await fetch(new URL("/history/" + encodeURIComponent(id), base), { headers: process.env.COMFYUI_PROXY_KEY ? { "x-ultra-proxy-key": process.env.COMFYUI_PROXY_KEY } : {}, signal: AbortSignal.timeout(15000) });
     if (!response.ok) return json(res, 502, { error: "تعذر قراءة حالة المهمة من ComfyUI." });
     const history = await response.json();
     const item = history[id];
