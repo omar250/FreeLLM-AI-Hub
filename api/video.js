@@ -25,7 +25,7 @@ export default async function handler(req, res) {
     url.searchParams.set("filename", filename);
     url.searchParams.set("subfolder", subfolder);
     url.searchParams.set("type", type);
-    const upstream = await fetch(url, { signal: AbortSignal.timeout(25000) });
+    const upstream = await fetch(url, { headers: process.env.COMFYUI_PROXY_KEY ? { "x-ultra-proxy-key": process.env.COMFYUI_PROXY_KEY } : {}, signal: AbortSignal.timeout(25000) });
     if (!upstream.ok) return res.status(502).end("ComfyUI could not return the generated video");
     res.setHeader("Content-Type", upstream.headers.get("content-type") || "video/mp4");
     res.setHeader("Cache-Control", "private, max-age=300");
