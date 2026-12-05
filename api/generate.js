@@ -48,7 +48,7 @@ export default async function handler(req, res) {
 
     const response = await fetch(new URL("/prompt", base), {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(process.env.COMFYUI_PROXY_KEY ? { "x-ultra-proxy-key": process.env.COMFYUI_PROXY_KEY } : {}) },
       body: JSON.stringify({ prompt: workflow, client_id: randomUUID() }),
       signal: AbortSignal.timeout(25000)
     });
