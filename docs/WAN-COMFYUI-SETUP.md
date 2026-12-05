@@ -21,6 +21,7 @@ Set these in the Vercel project settings, then redeploy:
 - `COMFYUI_NEGATIVE_NODE_ID`: optional negative text encoder node ID.
 - `COMFYUI_NEGATIVE_INPUT`: optional, usually `text`.
 - `ULTRA_ACCESS_KEY`: a long random secret shared only with the app operator. Enter the same value in the studio's generation settings.
+- `COMFYUI_PROXY_KEY`: a separate long random secret used only between Vercel and the authenticated Colab gateway. Set the same value in the Colab notebook and Vercel; never expose it to the browser.
 
 Do not put secrets in Vite variables (anything prefixed with `VITE_` is exposed to the browser). Do not commit model files, API keys, or workflow JSON containing private credentials.
 
@@ -35,7 +36,9 @@ Do not put secrets in Vite variables (anything prefixed with `VITE_` is exposed 
 
 - **Deploy this version to Vercel for AI generation.** GitHub Pages only serves static files and cannot run the new `/api/*` serverless endpoints. The visual studio may still load on GitHub Pages, but the AI generation button requires the Vercel deployment with the environment variables above.
 
-- The ComfyUI server must be reachable from Vercel over HTTPS. A ComfyUI process running only on a phone or a private Kaggle notebook URL will not automatically be reachable by Vercel.
+- The Colab starter notebook runs ComfyUI on localhost and exposes only the required API routes through an authenticated gateway. Set `COMFYUI_URL` to its temporary HTTPS tunnel URL and `COMFYUI_PROXY_KEY` to the matching gateway secret. The tunnel URL changes when the Colab session restarts.
+
+The ComfyUI server must be reachable from Vercel over HTTPS. A ComfyUI process running only on a phone or a private Kaggle notebook URL will not automatically be reachable by Vercel.
 - Do not expose an unauthenticated ComfyUI port to the public internet. Put it behind HTTPS and network access controls.
 - Vercel serverless functions have execution and response-size limits. The API is asynchronous for generation, but the final video proxy still needs to fit your deployment's response limits. For longer/larger videos, use authenticated object storage and return a signed download URL instead.
 - The model is not bundled with this repository. A successful GitHub build does not prove that the GPU model is installed or that video generation works.
